@@ -1,0 +1,34 @@
+{
+  "description": "Deckcord-style WebRTC mic relay contract. tabToFrontend: payloads of decky.emit('state', state) received by SharedJSContext addEventListener('state', data => ...) via data.webrtc.offer. frontendToTab: answer payloads passed to call('mic_webrtc_answer', answer) and forwarded to the bridge's micWebrtcAnswer. Python and JS tests both load this file.",
+  "event": "state",
+  "answerCallable": "mic_webrtc_answer",
+  "tabToFrontend": {
+    "valid": [
+      { "webrtc": { "offer": { "type": "offer", "sdp": "v=0 offer" } } }
+    ],
+    "invalid": [
+      "not-an-object",
+      {},
+      { "webrtc": null },
+      { "webrtc": {} },
+      { "webrtc": { "offer": null } },
+      { "webrtc": { "offer": "v=0 offer" } },
+      { "webrtc": { "offer": { "type": "offer" } } },
+      { "webrtc": { "offer": { "type": "offer", "sdp": "" } } },
+      { "webrtc": { "offer": { "type": "answer", "sdp": "v=0" } } }
+    ]
+  },
+  "frontendToTab": {
+    "valid": [
+      { "type": "answer", "sdp": "v=0 answer" }
+    ],
+    "invalid": [
+      null,
+      "answer",
+      {},
+      { "type": "answer" },
+      { "type": "answer", "sdp": "" },
+      { "type": "offer", "sdp": "v=0" }
+    ]
+  }
+}

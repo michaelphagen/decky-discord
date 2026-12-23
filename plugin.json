@@ -1,0 +1,15 @@
+{
+  "name": "Decky Discord",
+  "author": "Michael Hagen",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": [
+      "discord",
+      "chat",
+      "voice"
+    ],
+    "description": "Discord in Steam Game Mode: voice, mute/deafen, push to talk, mic and output settings, status, and the full Discord app one button away.",
+    "image": "https://opengraph.githubassets.com/1/michaelphagen/decky-discord"
+  }
+}
